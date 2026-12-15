@@ -1,23 +1,195 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14112b">
-<title>LINGORA</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10172f">
+<title>LINGORA - AI Language Learning</title>
 <style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#14112b;color:#f3f0ff;font-family:system-ui,sans-serif;text-align:center;padding:24px}
-  .logo{width:84px;height:84px;margin:0 auto 14px;border-radius:26px;background:linear-gradient(135deg,#6c4cf1,#9b7bff);display:flex;align-items:center;justify-content:center;font-size:42px}
-  h1{letter-spacing:.18em;margin:0 0 10px}
-  p{color:#a9a3cf;line-height:1.6;max-width:320px;margin:8px auto}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#10172f;
+ color:white;
+ min-height:100vh;
+}
+header{
+ padding:22px 20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #293451;
+}
+.logo{font-size:25px;font-weight:bold;color:#8b9cff}
+.logo span{color:white}
+.premium{
+ background:#f7c75b;color:#222;
+ padding:9px 13px;border-radius:20px;
+ font-weight:bold;font-size:12px;
+}
+main{max-width:650px;margin:auto;padding:25px 20px}
+.welcome{margin:20px 0 25px}
+.welcome small{color:#9ba9ca}
+h1{font-size:29px;margin:12px 0}
+.welcome p{color:#b4bfd8;line-height:1.6}
+.timer{
+ background:linear-gradient(120deg,#6659dc,#337edc);
+ padding:20px;border-radius:18px;
+ margin-bottom:28px;
+}
+.timer h2{margin:0 0 8px;font-size:19px}
+.timer p{margin:0;color:#e3e7ff}
+.section-title{font-size:19px;margin:28px 0 15px}
+.languages{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:13px;
+}
+.language{
+ background:#1b2745;
+ border:2px solid transparent;
+ padding:19px 12px;
+ border-radius:15px;
+ cursor:pointer;
+ text-align:center;
+ color:white;
+}
+.language.active{border-color:#8795ff;background:#26365e}
+.flag{font-size:32px}
+.language h3{margin:9px 0 4px}
+.language p{margin:0;color:#aab8d5;font-size:12px}
+.practice{
+ margin-top:24px;
+ background:#1b2745;
+ border-radius:17px;
+ padding:20px;
+}
+.practice h2{margin:0 0 10px}
+.practice p{color:#b4bfd8;line-height:1.5}
+button{
+ width:100%;padding:15px;
+ border:0;border-radius:12px;
+ background:#8290ff;color:white;
+ font-size:16px;font-weight:bold;
+ cursor:pointer;
+}
+button:active{transform:scale(.98)}
+.features{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:12px;margin-top:16px;
+}
+.feature{
+ background:#1b2745;padding:16px;
+ border-radius:13px;
+}
+.feature strong{display:block;margin-bottom:7px}
+.feature small{color:#aab8d5}
+footer{text-align:center;color:#8290aa;padding:30px 10px;font-size:12px}
+#message{
+ display:none;background:#27365b;
+ padding:16px;border-radius:12px;
+ margin-top:15px;line-height:1.5;
+}
 </style>
 </head>
 <body>
-  <div>
-    <div class="logo">🗣️</div>
-    <h1>LINGORA</h1>
-    <p>✅ হোস্টিং ঠিকমতো কাজ করছে।</p>
-    <p>এটি শুধু পরীক্ষার পাতা। আসল অ্যাপ পরের ধাপগুলোতে আসবে।</p>
+
+<header>
+ <div class="logo">LINGORA<span> AI</span></div>
+ <div class="premium">★ PREMIUM</div>
+</header>
+
+<main>
+ <section class="welcome">
+  <small>WELCOME TO LINGORA AI</small>
+  <h1>ভাষা শিখুন, আত্মবিশ্বাসের সাথে! 🌍</h1>
+  <p>AI-এর সাথে কথা বলুন, শুনুন এবং প্রতিদিন নতুন ভাষা শিখুন।</p>
+ </section>
+
+ <section class="timer">
+  <h2>⏱️ আপনার দৈনিক ফ্রি প্র্যাকটিস</h2>
+  <p>প্রতিদিন ১০ মিনিট AI Practice — Free Plan</p>
+ </section>
+
+ <h2 class="section-title">কোন ভাষা শিখতে চান?</h2>
+
+ <section class="languages">
+  <div class="language active" onclick="choose(this,'Arabic')">
+   <div class="flag">🇸🇦</div>
+   <h3>Arabic</h3>
+   <p>আরবি ভাষা শিখুন</p>
   </div>
+  <div class="language" onclick="choose(this,'English')">
+   <div class="flag">🇬🇧</div>
+   <h3>English</h3>
+   <p>ইংরেজি ভাষা শিখুন</p>
+  </div>
+  <div class="language" onclick="choose(this,'Bangla')">
+   <div class="flag">🇧🇩</div>
+   <h3>Bangla</h3>
+   <p>বাংলা ভাষা শিখুন</p>
+  </div>
+  <div class="language" onclick="choose(this,'Spanish')">
+   <div class="flag">🇪🇸</div>
+   <h3>Spanish</h3>
+   <p>স্প্যানিশ ভাষা শিখুন</p>
+  </div>
+ </section>
+
+ <section class="practice">
+  <h2>🎙️ AI Speaking Practice</h2>
+  <p id="selected">আপনি Arabic ভাষা নির্বাচন করেছেন।</p>
+  <button onclick="startPractice()">Start Practice →</button>
+  <div id="message">
+   🚀 আপনার নির্বাচিত ভাষার AI Speaking Practice ফিচারটি পরবর্তী ধাপে সংযুক্ত করা হবে।
+  </div>
+ </section>
+
+ <h2 class="section-title">LINGORA-এর ফিচার</h2>
+ <section class="features">
+  <div class="feature">
+   <strong>🎤 Voice Practice</strong>
+   <small>কথা বলার অনুশীলন</small>
+  </div>
+  <div class="feature">
+   <strong>🤖 AI Teacher</strong>
+   <small>AI-এর মাধ্যমে শেখা</small>
+  </div>
+  <div class="feature">
+   <strong>📚 Vocabulary</strong>
+   <small>নতুন শব্দ শেখা</small>
+  </div>
+  <div class="feature">
+   <strong>📈 Progress</strong>
+   <small>শেখার অগ্রগতি</small>
+  </div>
+ </section>
+</main>
+
+<footer>
+ LINGORA AI © 2026<br>
+ Learn Languages. Connect the World.
+</footer>
+
+<script>
+let selectedLanguage="Arabic";
+
+function choose(element,language){
+ document.querySelectorAll(".language").forEach(item=>{
+  item.classList.remove("active");
+ });
+ element.classList.add("active");
+ selectedLanguage=language;
+ document.getElementById("selected").innerText=
+ "আপনি "+language+" ভাষা নির্বাচন করেছেন।";
+}
+
+function startPractice(){
+ document.getElementById("message").style.display="block";
+}
+</script>
+
 </body>
 </html>
