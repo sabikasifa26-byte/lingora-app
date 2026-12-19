@@ -191,5 +191,42 @@ function startPractice(){
 }
 </script>
 
-</body>
+<div id="authBox" style="padding:20px;text-align:center;">
+  <h2>Welcome to LINGORA</h2>
+  <button id="googleLoginBtn" style="background:#4285f4;color:white;padding:14px;border:0;border-radius:10px;width:100%;font-size:16px;">
+    Continue with Google
+  </button>
+  <p id="authStatus">Sign in to start learning.</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://hsdzbjzfesxgyzauyvuj.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_GW31YQ-oyo4OsRyDC6EmjA_TwtELgoN";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+document.getElementById("googleLoginBtn").onclick = async function() {
+  document.getElementById("authStatus").innerText = "Connecting...";
+  const { error } = await client.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: window.location.origin + window.location.pathname
+    }
+  });
+  if (error) {
+    document.getElementById("authStatus").innerText = error.message;
+  }
+};
+
+client.auth.onAuthStateChange((event, session) => {
+  if (session) {
+    document.getElementById("authStatus").innerText =
+      "Welcome " + session.user.email;
+  }
+});
+</scriHERody>
 </html>
